@@ -17,8 +17,8 @@ class Appointment(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     appointment_date = models.DateTimeField()
-    doctor = models.ForeignKey('AccountApp.Doctor', related_name='appointments')
-    patient = models.ForeignKey('AccountApp.Patient', related_name='appointments')
+    doctor = models.ForeignKey('AccountApp.Doctor', related_name='appointments', on_delete=models.PROTECT)
+    patient = models.ForeignKey('AccountApp.Patient', related_name='appointments', on_delete=models.PROTECT)
 
     class Meta:
         UniqueConstraint(fields=['doctor', 'appointment_date'], name='unique_appointment_date')
