@@ -22,7 +22,7 @@ class Appointment(models.Model):
 
     class Meta:
         UniqueConstraint(fields=['doctor', 'appointment_date'], name='unique_appointment_date')
-        sorting = ['appointment_date']
+        ordering = ['appointment_date']
 
     def clean(self):
         if self.appointment_date < timezone.localdate():
