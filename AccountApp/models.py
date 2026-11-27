@@ -8,11 +8,19 @@ class User(AbstractUser):
 
 class Specialty(models.Model):
     name = models.CharField()
+    def __str__(self):
+        return self.name
+    class Meta():
+        verbose_name_plural = "Specialties"
+    
 
 class Doctor(User):
     license_number = models.CharField(max_length=6,unique=True,validators=[MinLengthValidator(6)])
     phone = models.CharField(max_length=8)
     specialties = models.ManyToManyField(Specialty, related_name='doctors')
+    class Meta:
+        verbose_name = "Doctor"
+        verbose_name_plural = "Doctors"
 
 
 
