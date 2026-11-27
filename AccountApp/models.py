@@ -6,9 +6,13 @@ from django.core.exceptions import ValidationError
 class User(AbstractUser):
     pass
 
+class Specialty(models.Model):
+    name = models.CharField()
+
 class Doctor(User):
     license_number = models.CharField(max_length=6,unique=True,validators=[MinLengthValidator(6)])
     phone : str = models.CharField(max_length=8)
+    specialties = models.ManyToManyField(Specialty, related_name='specialties')
 
 
 
@@ -24,7 +28,5 @@ class Patient(User):
 
 
 
-class Specialty(models.Model):
-    name = models.CharField()
-    ManyToManyField = models.ManyToManyField(Doctor, related_name='specialties')
+
     
