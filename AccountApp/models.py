@@ -5,6 +5,8 @@ from django.utils import timezone
 from django.core.exceptions import ValidationError
 class User(AbstractUser):
     pass
+    class Meta():
+        verbose_name_plural = "Users (ALL)"
 
 class Specialty(models.Model):
     name = models.CharField()
@@ -33,6 +35,11 @@ class Patient(User):
     national_id = models.CharField(max_length=8, unique=True, validators=[RegexValidator(regex=r'^\d{8}$')])
     phone = models.CharField(max_length=8,validators=[RegexValidator(regex=r'^\d{8}$')])
     birth_date = models.DateField(validators=[validate_date])
+
+    class Meta:
+        verbose_name = "Patient"
+        verbose_name_plural = "Patients"
+
 
 
 

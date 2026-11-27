@@ -1,5 +1,7 @@
 from django.contrib import admin
 
+from django.contrib.auth.admin import UserAdmin
+
 
 from .models import User, Doctor, Patient, Specialty
 
@@ -34,3 +36,10 @@ class PatientAdmin(admin.ModelAdmin):
         ('patient', {'fields': ('national_id', 'phone', 'birth_date')}),
     )
     pass
+
+@admin.register(User)
+class CustomUserAdmin(UserAdmin):
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        (None, {"classes": ("wide",), "fields": ("first_name", "last_name", "email",)}),
+    )
+    pass    
