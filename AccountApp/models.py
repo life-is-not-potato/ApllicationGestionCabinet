@@ -12,7 +12,7 @@ class Specialty(models.Model):
 class Doctor(User):
     license_number = models.CharField(max_length=6,unique=True,validators=[MinLengthValidator(6)])
     phone = models.CharField(max_length=8)
-    specialties = models.ManyToManyField(Specialty, related_name='specialties')
+    specialties = models.ManyToManyField(Specialty, related_name='doctors')
 
 
 
