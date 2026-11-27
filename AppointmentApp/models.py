@@ -8,8 +8,8 @@ from django.db.models import UniqueConstraint
 class Appointment(models.Model):
     class Status(models.TextChoices):
         PENDING = 'PENDING', 'En attente'
-        CONFIRMED = 'CONFIRMED', 'Confirmée'
-        CANCELED = 'CANCELED', 'Annulée'
+        CONFIRMED = 'CONFIRMED', 'Confirmee'
+        CANCELED = 'CANCELED', 'annulee'
     reason = models.TextField()
     prescription = models.FileField(upload_to='prescriptions/', validators=[FileExtensionValidator(allowed_extensions=['pdf'])], blank=True)
     status = models.CharField(choices=Status.choices, default=Status.PENDING)
